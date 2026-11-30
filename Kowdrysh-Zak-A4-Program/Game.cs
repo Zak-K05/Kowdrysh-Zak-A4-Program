@@ -12,15 +12,15 @@ namespace Game10003
         // Player
         Vector2 playerPosition = new Vector2(450, 400);
         Vector2 playerVelocity = new Vector2(0, 0);
-        int playerSize = 15;
+        int playerSize = 20;
         float playerGravity = 0.1f;
         float playerSpeed = 2.5f;
-        float playerJumpSpeed = 3f;
+        float playerJumpSpeed = 5f;
 
         // Platforms
         Vector2 platformSize = new Vector2(50, 10);
         Vector2[] platformPositions = { 
-            new Vector2(450, 450),
+            new Vector2(275, 700),
             new Vector2(450, 200),
         };
         
@@ -66,6 +66,14 @@ namespace Game10003
                     HandleJump();
                     break;
                 }
+            }
+
+            // Landing on ground
+            if (playerPosition.Y + playerSize >= 800)
+            {
+                playerPosition = new Vector2(playerPosition.X, 800 - playerSize);
+                playerVelocity = new Vector2(playerVelocity.X, 0);
+                HandleJump();
             }
 
             // Draw player at position
