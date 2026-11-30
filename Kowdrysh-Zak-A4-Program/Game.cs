@@ -12,7 +12,7 @@ namespace Game10003
         // Player
         Vector2 playerPosition = new Vector2(450, 400);
         Vector2 playerVelocity = new Vector2(0, 0);
-        int playerSize = 10;
+        int playerSize = 15;
         float playerGravity = 0.1f;
         float playerSpeed = 2.5f;
         float playerJumpSpeed = 3f;
@@ -45,60 +45,56 @@ namespace Game10003
 
         void HandlePlayer()
         {
-            HandleInput();
+            // Apply gravity once per frame
+            playerVelocity = new Vector2(playerVelocity.X, playerVelocity.Y + playerGravity);
 
-            // Platform collision detection
+            // Move player 
+            HandleInput();
+            playerPosition = playerPosition + playerVelocity;
+
             for (int i = 0; i < platformPositions.Length; i++)
             {
-                if (playerPosition.X >= platformPositions[i].X &&
-                    playerPosition.X <= platformPositions[i].X + platformPositions[i].X &&
-                    playerPosition.Y <= platformPositions[i].Y &&
-                    playerPosition.Y + playerSize >= platformPositions[i].Y)
+                // Landing on top of the platform while moving downward
+                if (playerVelocity.Y >= 0 &&
+                    playerPosition.X + playerSize >= platformPositions[i].X &&
+                    playerPosition.X - playerSize <= platformPositions[i].X + platformSize.X &&
+                    playerPosition.Y + playerSize >= platformPositions[i].Y &&
+                    playerPosition.Y - playerVelocity.Y + playerSize <= platformPositions[i].Y)
                 {
-                    playerVelocity = new Vector2(playerVelocity.X, 0);
                     playerPosition = new Vector2(playerPosition.X, platformPositions[i].Y - playerSize);
-                }
-                else
-                {
-                    playerVelocity = new Vector2(playerVelocity.X, playerVelocity.Y + playerGravity);
+                    playerVelocity = new Vector2(playerVelocity.X, 0);
+                    HandleJump();
+                    break;
                 }
             }
 
-            // Update position based on velocity
-            playerPosition = playerPosition + playerVelocity;
-
             // Draw player at position
             Draw.FillColor = Color.Blue;
-            Draw.Circle(playerPosition, playerSize);
+            Draw.Rectangle(playerPosition, new Vector2(playerSize, playerSize));
         }
 
 
         void HandleInput()
         {
-            // Jump Input
-            if (Input.IsKeyboardKeyPressed(KeyboardInput.W))
-            {
-                playerVelocity = new Vector2(playerVelocity.X, -playerJumpSpeed);
-            }
-            else
-            {
-                playerVelocity = new Vector2(0, playerVelocity.Y);
-            }
-
-            // Left Input
-            if (Input.IsKeyboardKeyPressed(KeyboardInput.A))
+            if (Input.IsKeyboardKeyDown(KeyboardInput.A))
             {
                 playerVelocity = new Vector2(-playerSpeed, playerVelocity.Y);
             }
+            else if (Input.IsKeyboardKeyDown(KeyboardInput.D))
+            {
+                playerVelocity = new Vector2(playerSpeed, playerVelocity.Y);
+            }
             else
             {
                 playerVelocity = new Vector2(0, playerVelocity.Y);
             }
+        }
 
-            // Right Input
-            if (Input.IsKeyboardKeyDown(KeyboardInput.D))
+        void HandleJump()
+        {
+            if (Input.IsKeyboardKeyPressed(KeyboardInput.W))
             {
-                playerVelocity = new Vector2(playerSpeed, playerVelocity.Y);
+                playerVelocity = new Vector2(playerVelocity.X, -playerJumpSpeed);
             }
         }
 
