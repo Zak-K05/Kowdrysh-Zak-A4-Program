@@ -10,7 +10,7 @@ namespace Game10003
     public class Game
     {
         // Player
-        Vector2 playerPosition = new Vector2(450, 400);
+        Vector2 playerPosition = new Vector2(290, 780);
         Vector2 playerVelocity = new Vector2(0, 0);
         int playerSize = 20;
         float playerGravity = 0.1f;
@@ -21,9 +21,18 @@ namespace Game10003
         Vector2 platformSize = new Vector2(50, 10);
         Vector2[] platformPositions = { 
             new Vector2(275, 700),
-            new Vector2(450, 200),
+            new Vector2(100, 600),
+            new Vector2(450, 600),
+            new Vector2(300, 500),
+            new Vector2(200, 450),
+            new Vector2(300, 350),
+            new Vector2(150, 250),
+            new Vector2(500, 250),
+            new Vector2(475, 150), 
+            new Vector2(75, 200),
+            new Vector2(275, 100), // Win Platform
         };
-        
+
         public void Setup()
         {
             Window.SetSize(600, 800);
