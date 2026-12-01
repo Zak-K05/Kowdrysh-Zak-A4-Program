@@ -50,6 +50,15 @@ namespace Game10003
 
             DrawPlatforms();
             HandlePlayer();
+            CheckWin();
+        }
+
+        void CheckWin()
+        {
+            if (playerPosition.Y + playerSize == platformPositions[10].Y)
+            {
+                Text.Draw("You Win!", new Vector2(0, 0));
+            }
         }
 
         void HandlePlayer()
