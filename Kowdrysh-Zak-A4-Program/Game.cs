@@ -66,19 +66,20 @@ namespace Game10003
             // Apply gravity once per frame
             playerVelocity = new Vector2(playerVelocity.X, playerVelocity.Y + playerGravity);
 
-            // Move player 
+            // Move player by its velocity
             HandleInput();
             playerPosition = playerPosition + playerVelocity;
 
             for (int i = 0; i < platformPositions.Length; i++)
             {
                 // Landing on top of the platform while moving downward
-                if (playerVelocity.Y >= 0 &&
-                    playerPosition.X + playerSize >= platformPositions[i].X &&
-                    playerPosition.X - playerSize <= platformPositions[i].X + platformSize.X &&
-                    playerPosition.Y + playerSize >= platformPositions[i].Y &&
-                    playerPosition.Y - playerVelocity.Y + playerSize <= platformPositions[i].Y)
+                if (playerVelocity.Y >= 0 && // If the player is moving down
+                    playerPosition.X + playerSize >= platformPositions[i].X && // And right side of player is past left side of platform
+                    playerPosition.X <= platformPositions[i].X + platformSize.X && // And left side of player is past right side of platform
+                    playerPosition.Y + playerSize >= platformPositions[i].Y && // And bottom side of player is above top side of platform
+                    playerPosition.Y - playerVelocity.Y + playerSize <= platformPositions[i].Y) // And bottom side of player was above top side of platform before moving
                 {
+                    // Set player on top of platform and remove vertical velocity, check for jump input
                     playerPosition = new Vector2(playerPosition.X, platformPositions[i].Y - playerSize);
                     playerVelocity = new Vector2(playerVelocity.X, 0);
                     HandleJump();
@@ -102,6 +103,7 @@ namespace Game10003
 
         void HandleInput()
         {
+            // A/D is pressed add left/right speed to player velocity
             if (Input.IsKeyboardKeyDown(KeyboardInput.A))
             {
                 playerVelocity = new Vector2(-playerSpeed, playerVelocity.Y);
@@ -118,6 +120,7 @@ namespace Game10003
 
         void HandleJump()
         {
+            // W is pressed add jump speed to player velocity
             if (Input.IsKeyboardKeyPressed(KeyboardInput.W))
             {
                 playerVelocity = new Vector2(playerVelocity.X, -playerJumpSpeed);
@@ -127,6 +130,7 @@ namespace Game10003
 
         void DrawPlatforms()
         {
+            // Draw a red rectangle at each position in array
             Draw.FillColor = Color.Red;
             
             for (int i = 0; i < platformPositions.Length; i++)
